@@ -1,0 +1,28 @@
+import { test, expect, BrowserContext,Page } from '@playwright/test';
+import * as XLSX from 'xlsx';
+
+
+//reading excel :
+const excelPath="testData/Book.xlsx";
+const workbook = XLSX.readFile(excelPath);
+const sheetNames = workbook.SheetNames[0];
+const worksheet = workbook.Sheets[sheetNames];
+
+//convert sheet into json
+const loginData:any = XLSX.utils.sheet_to_json(worksheet);
+
+
+test.describe('Filling data from excel' , () => {
+for(const {Name, Email, Phone,Address } of loginData){
+test(`Data taking from excel : ${Name} , ${Email} , ${Phone} and ${Address} ` , async({ page }) => {
+  
+  await page.goto('https://testautomationpractice.blogspot.com/');
+
+  await page.locator('#name').fill(String(Name));
+  await page.locator('#email').fill(String(Email));
+  await page.locator('#phone').fill(String(Phone));
+  await page.locator('#textarea').fill(String(Address));
+
+});
+}
+})
