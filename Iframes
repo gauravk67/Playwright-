@@ -1,0 +1,33 @@
+import { test, expect } from '@playwright/test';
+
+test('Single iframes', async ({ browser }) => {
+
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    await page.goto('https://demo.automationtesting.in/Frames.html');
+
+    const frame1 =  page.frameLocator('[src="SingleFrame.html"]');
+    const inputBox = frame1.locator('[type="text"]').first();
+    await inputBox.fill('Hi, I am Gaurav');
+
+    
+});
+
+test('iframe inside iframe', async ({ browser }) => {
+
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    await page.goto('https://demo.automationtesting.in/Frames.html');
+
+    await page.locator('[href="#Multiple"]').click();
+
+     const frame1 =  page.frameLocator('[src="MultipleFrames.html"]');
+     const frame2 = frame1.frameLocator('[src="SingleFrame.html"]');
+     const inputBox = frame2.locator('[type="text"]');
+     await inputBox.fill('Hi, I am Gaurav Sharma');
+
+     await page.waitForTimeout(5000);
+    
+});
